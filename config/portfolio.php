@@ -49,8 +49,8 @@ return [
         'name' => 'Evi Fauziah',
         'title' => 'Evi Fauziah — Portfolio',
         'intro' => [
-            'en' => 'Hi, I’m Evi, an Informatics Engineering graduate open to opportunities in data, design, software development, and the wider world of information technology.',
-            'id' => 'Hai, aku Evi. Lulusan Teknik Informatika yang terbuka untuk peluang di bidang data, desain, pengembangan perangkat lunak, dan dunia teknologi informasi secara luas.',
+            'en' => 'Hi, I’m Evi, an Informatics Engineering graduate focusing on administration and data entry, with experience as an organization secretary.',
+            'id' => 'Hai, aku Evi. Lulusan Teknik Informatika yang berfokus di bidang administrasi dan data entry, dengan pengalaman sebagai sekretaris organisasi.',
         ],
         'city' => 'Bandung',
         'country' => 'Indonesia',
@@ -60,7 +60,7 @@ return [
     // url null = otomatis memakai profile.cv
     'contacts' => [
         ['label' => 'LinkedIn',    'url' => 'https://www.linkedin.com/in/evi-fauziah', 'mono' => 'in'],
-        ['label' => 'GitHub',      'url' => 'https://github.com/Sparklight15',         'mono' => 'GH'],
+        ['label' => 'GitHub',      'url' => 'https://github.com/evi-fauziah',         'mono' => 'GH'],
         ['label' => 'Email',       'url' => 'mailto:evifauziah2022@gmail.com',         'mono' => '@'],
         ['label' => ['en' => 'View CV', 'id' => 'Lihat CV'], 'url' => null,            'mono' => 'CV'],
     ],
@@ -221,7 +221,7 @@ return [
             'links' => [
                 [
                     'label' => ['en' => 'Project Link', 'id' => 'Link Project'],
-                    'url' => 'https://github.com/Sparklight15/jobtracker',
+                    'url' => 'https://github.com/evi-fauziah/jobtracker',
                 ],
             ],
             'screens' => [
@@ -274,6 +274,8 @@ return [
     ],
 
     'tools' => [
+        ['name' => 'Microsoft Office', 'desc' => ['en' => 'Word, Excel, PowerPoint & documentation', 'id' => 'Word, Excel, PowerPoint & dokumentasi'], 'image' => 'assets/projects/logo-microsoftoffice.png'],
+        ['name' => 'Google Workspace', 'desc' => ['en' => 'Docs, Sheets, Drive & collaboration', 'id' => 'Docs, Sheets, Drive & kolaborasi'],      'image' => 'assets/projects/logo-googleworkspace.png'],
         ['name' => 'Figma',            'desc' => ['en' => 'RSUD redesign, light & dark', 'id' => 'Desain ulang RSUD, mode terang & gelap'],        'image' => 'assets/projects/logo-figma.png'],
         ['name' => 'Laragon',          'desc' => ['en' => 'Local web development environment', 'id' => 'Lingkungan pengembangan web lokal'],        'image' => 'assets/projects/logo-laragon.png'],
         ['name' => 'MySql',            'desc' => ['en' => 'Relational database management', 'id' => 'Manajemen basis data relasional'],             'image' => 'assets/projects/logo-mysql.png'],
@@ -281,8 +283,6 @@ return [
         ['name' => 'Vscode',           'desc' => ['en' => 'Code editor & workflow', 'id' => 'Editor kode & alur kerja'],                           'image' => 'assets/projects/logo-vscode.png'],
         ['name' => 'Tailwind',         'desc' => ['en' => 'Utility-first CSS styling', 'id' => 'Styling antarmuka berbasis utilitas'],             'image' => 'assets/projects/logo-tailwind.png'],
         ['name' => 'Javascript',       'desc' => ['en' => 'Interactive UI behavior', 'id' => 'Interaksi dan logika antarmuka'],                 'image' => 'assets/projects/logo-javascript.png'],
-        ['name' => 'Google Workspace', 'desc' => ['en' => 'Docs, Sheets, Drive & collaboration', 'id' => 'Docs, Sheets, Drive & kolaborasi'],      'image' => 'assets/projects/logo-googleworkspace.png'],
-        ['name' => 'Microsoft Office', 'desc' => ['en' => 'Word, Excel, PowerPoint & documentation', 'id' => 'Word, Excel, PowerPoint & dokumentasi'], 'image' => 'assets/projects/logo-microsoftoffice.png'],
     ],
 
     // Narasi halaman About Me. Boleh memakai <span class="i|k|h"> (i = miring, k = tebal, h = tulisan tangan pink).
@@ -292,24 +292,24 @@ return [
             'id' => 'Halo, saya <span class="i">Evi Fauziah</span>, lulusan baru <span class="k">Teknik Informatika</span> dari <span class="k">Universitas Teknologi Bandung</span>.',
         ],
         [
-            'en' => 'I’m interested in <span class="k">data, design</span>, and how technology can make everyday work easier.',
-            'id' => 'Saya tertarik pada <span class="k">data, desain</span>, dan cara teknologi membantu pekerjaan sehari-hari.',
+            'en' => 'I’m interested in <span class="k">administration and data entry</span>: keeping documents and data neat, accurate, and easy to find.',
+            'id' => 'Saya tertarik pada bidang <span class="k">administrasi dan data entry</span>: menjaga dokumen dan data tetap rapi, akurat, dan mudah dicari.',
         ],
         [
             'en' => 'I graduated <span class="i">cum laude</span> with a <span class="k">3.87 GPA</span> and was honored as <span class="k">Best Graduate</span> of the <span class="k">Informatics Engineering program in the Faculty of Creative Industries</span>.',
             'id' => 'Saya lulus dengan predikat <span class="i">cum laude</span> (<span class="k">IPK 3,87</span>) dan dinobatkan sebagai <span class="k">wisudawan terbaik</span> <span class="k">Program Studi Teknik Informatika, Fakultas Industri Kreatif</span>.',
         ],
         [
-            'en' => 'Alongside my studies, I joined <span class="k">Bangkit Academy</span>, a program led by <span class="k">Google, GoTo, Tokopedia, and Traveloka</span>, where I focused on the Machine Learning.',
-            'id' => 'Di sela perkuliahan, saya mengikuti <span class="k">Bangkit Academy</span>, program yang diinisiasi <span class="k">Google, GoTo, Tokopedia, dan Traveloka</span>, dengan fokus Machine Learning. Saya juga menjalani magang di <span class="k">RSUD Bandung Kiwari</span> dengan fokus <span class="k">UI/UX design</span>.',
+            'en' => 'Alongside my studies, I joined <span class="k">Bangkit Academy</span>, a program led by <span class="k">Google, GoTo, and Traveloka</span>, focusing on Machine Learning. I also interned at <span class="k">RSUD Bandung Kiwari</span> as a <span class="k">UI/UX designer</span>.',
+            'id' => 'Di sela perkuliahan, saya mengikuti <span class="k">Bangkit Academy</span>, program yang diinisiasi <span class="k">Google, GoTo, dan Traveloka</span>, dengan fokus Machine Learning. Saya juga magang di <span class="k">RSUD Bandung Kiwari</span> sebagai <span class="k">UI/UX designer</span>.',
         ],
         [
             'en' => 'Outside of class, I was active in <span class="k">Keluarga Paduan Angklung (KEPANG)</span>, a campus arts organization, where I worked as <span class="k">secretary</span> and later as <span class="k">president</span>.',
             'id' => 'Di luar akademik, saya aktif di <span class="k">Keluarga Paduan Angklung (KEPANG)</span>, organisasi kesenian kampus, sebagai <span class="k">staf sekretaris</span> hingga menjabat sebagai <span class="k">ketua umum</span>.',
         ],
         [
-            'en' => 'Right now, I’m open to opportunities in <span class="k">data analysis, data mining, administration, and software development</span>. <span class="h">Still Learning, Always</span>',
-            'id' => 'Saat ini saya terbuka untuk peluang di bidang <span class="k">analisis data, data mining, administrasi, dan pengembangan perangkat lunak</span>. <span class="h">Masih belajar, selalu.</span>',
+            'en' => 'Right now, I’m open to opportunities in <span class="k">administration and data entry</span>. <span class="h">Still Learning, Always</span>',
+            'id' => 'Saat ini saya terbuka untuk peluang di bidang <span class="k">administrasi dan data entry</span>. <span class="h">Masih belajar, selalu.</span>',
         ],
     ],
 
@@ -321,7 +321,7 @@ return [
             'entries' => [
                 [
                     'time' => ['en' => 'Oct 2025', 'id' => 'Okt 2025'],
-                    'title' => 'UI/UX Designer · RSUD Bandung Kiwari',
+                    'title' => 'UI/UX Designer Intern · RSUD Bandung Kiwari',
                     'desc' => [
                         'en' => 'Created a redesign concept for the hospital’s online registration page and service schedule, with light and dark modes and responsive layouts for desktop, iPad, and mobile.',
                         'id' => 'Perancangan ide redesain halaman pendaftaran online dan jadwal layanan RSUD Bandung Kiwari dengan mode light & dark serta tata letak responsif untuk desktop, iPad, dan mobile.',
