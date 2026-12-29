@@ -658,8 +658,12 @@ function buildProjectMeta(p, loc, T, links){
       const a = document.createElement('a');
       a.className = 'pd-meta-btn';
       a.href = resolveAssetUrl(lk.url);
-      a.target = '_blank';
-      a.rel = 'noopener';
+      if(/\.xlsx$/i.test(lk.url)){
+        a.download = lk.url.split('/').pop();
+      } else {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
       a.textContent = lk.label || T.projectLink;
       linkBox.appendChild(a);
     });
@@ -667,6 +671,28 @@ function buildProjectMeta(p, loc, T, links){
   }
 
   return meta;
+}
+
+/* Layout "sheets": keterangan di atas, tiga gambar sheet sejajar di bawah */
+function renderSheets(items, loc){
+  const box = $('#pdBento');
+  if(!box) return;
+  box.innerHTML = '';
+  items.forEach(it => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'pd-sheet';
+    const img = document.createElement('img');
+    img.src = it.src;
+    img.alt = '';
+    const name = document.createElement('span');
+    name.textContent = it.label;
+    card.append(img, name);
+    card.addEventListener('click', () => openLightbox(img.src));
+    box.appendChild(card);
+  });
+  const count = $('#pdCount');
+  if(count) count.textContent = loc === 'id' ? 'Klik gambar untuk memperbesar' : 'Click an image to enlarge';
 }
 
 function renderProjectPopup(idx, animateSwap = false){
@@ -690,8 +716,19 @@ function renderProjectPopup(idx, animateSwap = false){
   const openBtn = $('#pdOpenLink');
   if(openBtn){
     openBtn.textContent = T.openProject;
-    if(primaryUrl){
-      openBtn.href = primaryUrl;
+    // Project dengan file Excel: "Buka project" langsung mengunduh file-nya
+    const excel = links.find(lk => /\.xlsx$/i.test(lk.url));
+    if(excel){
+      openBtn.download = excel.url.split('/').pop();
+      openBtn.removeAttribute('target');
+    } else {
+      openBtn.removeAttribute('download');
+      openBtn.target = '_blank';
+    }
+    const github = links.find(lk => /github\.com/i.test(lk.url));
+    const openUrl = excel ? resolveAssetUrl(excel.url) : (primaryUrl || (github ? github.url : ''));
+    if(openUrl){
+      openBtn.href = openUrl;
       openBtn.removeAttribute('aria-disabled');
       openBtn.style.opacity = '';
       openBtn.style.pointerEvents = '';
@@ -707,7 +744,32 @@ function renderProjectPopup(idx, animateSwap = false){
   if(bottom){
     bottom.innerHTML = '';
 
-    if(p.sub){
+    const isSheets = p.layout === 'sheets';
+    if(isSheets && p.goal){
+      const head = document.createElement('h2');
+      head.className = 'pd-goal-head';
+      head.textContent = loc === 'id' ? 'Tujuan' : 'Goal';
+      const goal = document.createElement('p');
+      goal.className = 'pd-desc';
+      goal.textContent = p.goal;
+      bottom.append(head, goal);
+    } else if(p.layout === 'certificate'){
+      const add = (tag, cls, text) => {
+        const el = document.createElement(tag);
+        el.className = cls;
+        el.textContent = text;
+        bottom.appendChild(el);
+      };
+      add('p', 'pd-desc', p.sub);
+      if(p.learned){
+        add('h2', 'pd-goal-head', loc === 'id' ? 'Yang dipelajari' : 'What I studied');
+        add('p', 'pd-desc', p.learned);
+      }
+      if(p.score){
+        add('h2', 'pd-goal-head', loc === 'id' ? 'Skor' : 'Score');
+        add('p', 'pd-desc', p.score);
+      }
+    } else if(p.sub){
       const desc = document.createElement('p');
       desc.className = 'pd-desc';
       desc.textContent = p.sub;
@@ -724,7 +786,14 @@ function renderProjectPopup(idx, animateSwap = false){
   if(nextProj) nextProj.disabled = n <= 1;
 
   const tiles = collectGalleryTiles(p, T);
-  renderBentoGrid(tiles, T);
+  const bento = $('#pdBento');
+  if(bento) bento.classList.toggle('is-sheets', p.layout === 'sheets' || p.layout === 'certificate');
+  $('.pd-popup')?.classList.toggle('is-sheets', p.layout === 'sheets' || p.layout === 'certificate');
+  const isCert = p.layout === 'certificate';
+  if(bento) bento.classList.toggle('is-cert', isCert);
+  $('.pd-popup')?.classList.toggle('is-cert', isCert);
+  if(p.layout === 'sheets' || isCert) renderSheets(tiles, loc);
+  else renderBentoGrid(tiles, T);
 
   /* Saat pindah proyek, scroll detail kembali ke atas (navbar tetap fixed) */
   const stage = $('.pd-stage');

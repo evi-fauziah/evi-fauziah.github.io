@@ -465,3 +465,30 @@ a.pc{text-decoration:none;color:inherit}
   }
   #masonry .pc{border-radius:20px}
 }
+/* Detail project Excel: satu kolom, tiga sheet sejajar */
+.pd-popup.is-sheets{display:flex;flex-direction:column;gap:22px;max-width:980px;height:auto;max-height:100%;overflow-y:auto}
+.is-sheets .pd-info{height:auto;overflow:visible;flex:none;align-items:center}
+.is-sheets .pd-bottom{width:100%;max-width:640px;gap:10px}
+.is-sheets .pd-meta{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding-top:12px}
+.is-sheets .pd-meta-place,.is-sheets .pd-meta-role,.is-sheets .pd-meta-date,.is-sheets .pd-meta-tools-row{margin:0;font-size:12.5px;letter-spacing:0;text-transform:none}
+.is-sheets .pd-meta-links{width:100%;margin-top:10px}
+.pd-goal-head{margin:0 0 -4px;font-size:15px;font-weight:700;text-align:center;color:var(--pd-ink)}
+.is-sheets .pd-gallery{height:auto;flex:none}
+.is-sheets .pd-scroll{flex:none;overflow:visible}
+.pd-bento.is-sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:14px!important;align-items:start!important;min-height:0}
+.pd-sheet{grid-row:auto!important;display:flex;flex-direction:column;gap:8px;min-width:0;padding:8px 8px 10px;border:1px solid var(--pd-line);border-radius:14px;background:var(--pd-tile-a);color:var(--pd-ink);font:inherit;font-size:13px;font-weight:600;cursor:zoom-in}
+.pd-sheet img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
+.pd-sheet:hover{border-color:var(--pd-accent)}
+.pd-sheet:focus-visible{outline:2px solid var(--pd-accent);outline-offset:2px}
+@media (max-width:700px){
+  .pd-bento.is-sheets{grid-template-columns:1fr!important}
+}
+@media (max-width:960px){
+  .pd-popup.is-sheets{max-height:none;overflow:visible}
+}
+
+/* Detail sertifikat: susunan ke bawah, satu foto utuh */
+.pd-bento.is-sheets.is-cert{grid-template-columns:minmax(0,1fr)!important}
+.is-cert .pd-sheet{width:100%;max-width:640px;justify-self:center}
+.is-cert .pd-sheet img{aspect-ratio:auto;width:100%;height:auto;max-height:max(280px,calc(100vh - 430px));object-fit:contain}
+.is-cert .pd-sheet span{display:none}
