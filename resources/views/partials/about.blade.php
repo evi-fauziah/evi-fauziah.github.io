@@ -20,8 +20,7 @@
                         ? ($section['heading']['en'] ?? '') . ' ' . ($section['heading']['id'] ?? '')
                         : (string) $section['heading'],
                 );
-                $isCertSection =
-                    str_contains($headingText, 'certification') || str_contains($headingText, 'sertifikasi');
+                $isCertSection = str_contains($headingText, 'certif') || str_contains($headingText, 'sertifi');
                 $isAchSection = str_contains($headingText, 'achievement') || str_contains($headingText, 'pencapaian');
             @endphp
             <div class="sec">

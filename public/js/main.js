@@ -340,93 +340,33 @@ const TOOL_TINTS = [
 ];
 
 function renderToolsBoard(){
-  const stage = $('#toolsStage');
   const board = $('#toolsBoard');
   if(!board) return;
 
-  const isMobile = window.innerWidth <= 560;
-  const isTablet = window.innerWidth <= 900;
-  const boxSize = isMobile ? 48 : (isTablet ? 58 : 68);
-  const gapSize = isMobile ? 6 : (isTablet ? 8 : 10);
-  const iconSize = isMobile ? 22 : (isTablet ? 26 : 30);
-
-  if(stage){
-    stage.style.cssText = 'min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:32px 16px 96px;box-sizing:border-box';
-  }
-
-  const list = getToolsList();
-  const cols = isMobile ? 5 : (isTablet ? 7 : 9);
-  const rows = isMobile ? 7 : 5;
-  const totalSlots = cols * rows;
-
-  const positions = new Set();
-  const count = list.length;
-  for(let i = 0; i < count; i++){
-    const rowOffset = (i % 2 === 0 ? 1 : rows - 2);
-    const colSpan = Math.max(1, cols - 2);
-    const c = 1 + Math.floor(((i + 0.5) * colSpan) / Math.max(1, count));
-    const r = Math.min(rows - 1, Math.max(0, rowOffset + ((i * 2) % 2)));
-    let idx = r * cols + c;
-    while(positions.has(idx) && positions.size < totalSlots){
-      idx = (idx + 1) % totalSlots;
-    }
-    positions.add(idx);
-  }
-
-  const slotToTool = new Map();
-  const orderedPos = [...positions].sort((a, b) => a - b);
-  list.forEach((tool, i) => {
-    if(orderedPos[i] !== undefined) slotToTool.set(orderedPos[i], tool);
-  });
-
-  board.style.cssText = `display:grid;grid-template-columns:repeat(${cols},${boxSize}px);gap:${gapSize}px;justify-content:center;align-content:center;padding:8px`;
   board.innerHTML = '';
-
-  for(let slotIdx = 0; slotIdx < totalSlots; slotIdx++){
-    const r = Math.floor(slotIdx / cols);
-    const c = slotIdx % cols;
-    const edgeDist = Math.abs(c - (cols - 1) / 2) / ((cols - 1) / 2) + Math.abs(r - (rows - 1) / 2) / ((rows - 1) / 2);
-
-    const cell = document.createElement('div');
-    cell.className = 'tbox';
-    const baseOpacity = edgeDist > 1.35 ? '0.42' : '1';
-    cell.style.cssText = `width:${boxSize}px;height:${boxSize}px;border-radius:${isMobile ? 12 : 16}px;background:color-mix(in srgb,var(--card) 72%,var(--pill));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;overflow:hidden;box-sizing:border-box;opacity:${baseOpacity}`;
-
-    const tool = slotToTool.get(slotIdx);
-    if(tool){
-      const tint = TOOL_TINTS[slotIdx % TOOL_TINTS.length];
-      cell.classList.add('has-tool');
-      cell.style.setProperty('--tbox-tint', tint);
-      cell.style.opacity = '1';
-      cell.style.background = `color-mix(in srgb,${tint} 75%,var(--card))`;
-      cell.style.borderColor = 'color-mix(in srgb,var(--link) 24%,var(--line))';
-      cell.style.boxShadow = '0 6px 16px rgba(42,20,80,.08)';
-      cell.tabIndex = 0;
-      cell.setAttribute('title', tool.desc ? `${tool.name} — ${tool.desc}` : tool.name);
-
+  const list = getToolsList();
+  // Honeycomb: baris berisi 3, 2, 3, dst.
+  for(let i = 0, n = 0; i < list.length; n++){
+    const size = n % 2 ? 2 : 3;
+    const row = document.createElement('div');
+    row.className = 'hex-row';
+    list.slice(i, i + size).forEach(tool => {
+      const cell = document.createElement('div');
+      cell.className = 'hex';
+      cell.title = tool.desc ? `${tool.name} — ${tool.desc}` : tool.name;
       if(tool.image){
         const im = document.createElement('img');
         im.src = resolveAssetUrl(tool.image);
-        im.alt = tool.name || '';
-        im.loading = 'eager';
-        im.style.cssText = `width:${iconSize}px;height:${iconSize}px;max-width:${iconSize}px;max-height:${iconSize}px;border-radius:8px;object-fit:contain;display:block;flex:none`;
+        im.alt = '';
         cell.appendChild(im);
-      } else {
-        const mono = document.createElement('span');
-        mono.className = 'tbox-mono';
-        mono.textContent = (tool.name || '?').slice(0, 2);
-        mono.style.cssText = `width:${iconSize}px;height:${iconSize}px;border-radius:8px;background:var(--badge1);color:var(--link);display:grid;place-items:center;font:700 10px/1 var(--sans);flex:none`;
-        cell.appendChild(mono);
       }
-
-      const cap = document.createElement('span');
-      cap.className = 'tbox-name';
-      cap.textContent = tool.name || '';
-      cap.style.cssText = `font-size:${isMobile ? 8 : 9.5}px;font-weight:600;line-height:1.1;color:var(--fg);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap`;
-      cell.appendChild(cap);
-    }
-
-    board.appendChild(cell);
+      const name = document.createElement('b');
+      name.textContent = tool.name;
+      cell.appendChild(name);
+      row.appendChild(cell);
+    });
+    board.appendChild(row);
+    i += size;
   }
 }
 

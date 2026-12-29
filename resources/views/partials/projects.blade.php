@@ -7,9 +7,7 @@
 
 <section class="ov" id="projects" aria-label="Projects">
     <div class="filters" id="filters">
-        <button class="on" data-f="all" data-i18n="ui.all">{{ $ui['all'] ?? 'All' }}</button><button data-f="web"
-            data-i18n="ui.website">{{ $ui['website'] ?? 'Website' }}</button><button data-f="uiux"
-            data-i18n="ui.uiux">{{ $ui['uiux'] ?? 'UI/UX' }}</button><button data-f="tool"
+        <button class="on" data-f="all" data-i18n="ui.all">{{ $ui['all'] ?? 'All' }}</button><button data-f="tool"
             data-i18n="ui.tools">{{ $ui['tools'] ?? 'Tools' }}</button><button class="x" data-close
             aria-label="{{ $ui['back'] ?? 'Back' }}" data-i18n-aria="ui.back">‹ <span
                 data-i18n="ui.back">{{ $ui['back'] ?? 'Back' }}</span></button>
@@ -29,6 +27,7 @@
                     hidden></div>
             @else
                 @php
+                    $c['image'] = null; // sementara: card polos tanpa thumbnail
                     $isVideo = $c['image'] && preg_match('/\.(mp4|webm|ogg)$/i', $c['image']);
                     $hasMedia = (bool) $c['image'];
                     $bg =

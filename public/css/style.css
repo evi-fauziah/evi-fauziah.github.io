@@ -407,3 +407,61 @@ a.pc{text-decoration:none;color:inherit}
 @media(min-width:700px) and (min-height:1040px){.stack{--s:1.62;--gap:20px;--mt:72px}}
 @media(min-width:700px) and (min-height:1100px){.stack{--s:1.72;--gap:22px;--mt:76px}}
 @media(min-width:700px) and (min-height:1160px){.stack{--s:1.82;--gap:24px;--mt:80px}}
+
+
+/* Halaman Alat: honeycomb 3-2-3 memenuhi satu layar */
+.tools-stage{box-sizing:border-box;height:100vh;height:100dvh;min-height:420px;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 80px)}
+.tools-stage[hidden]{display:none}
+#toolsBoard.tools-board{
+  /* lebar satu segi enam: dibatasi lebar DAN tinggi layar */
+  --w:min(calc((100vw - 40px) / 3), calc((100vh - 130px) / 2.9));
+  --w:min(calc((100vw - 40px) / 3), calc((100dvh - 130px) / 2.9));
+  --h:calc(var(--w) * 1.1547);
+  display:block;overflow:visible;padding:0;max-width:none}
+.hex-row{display:flex;justify-content:center;gap:8px}
+.hex-row + .hex-row{margin-top:calc(var(--h) * -.25 + 7px)}
+.hex{width:var(--w);height:var(--h);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--w) * .05);text-align:center;color:#2A1450;transition:transform .2s}
+.hex:hover{transform:scale(1.04)}
+.hex img{width:calc(var(--w) * .36);height:calc(var(--w) * .36);object-fit:contain}
+.hex b{max-width:84%;font-size:clamp(10px, calc(var(--w) * .09), 22px);line-height:1.15}
+.hex-row:nth-child(1) .hex:nth-child(1),.hex-row:nth-child(3) .hex:nth-child(2){background:linear-gradient(160deg,#FBD6E6,#F7A6CB)}
+.hex-row:nth-child(1) .hex:nth-child(2),.hex-row:nth-child(3) .hex:nth-child(3){background:linear-gradient(160deg,#E6DEFB,#B592FF)}
+.hex-row:nth-child(1) .hex:nth-child(3),.hex-row:nth-child(2) .hex:nth-child(1){background:linear-gradient(160deg,#F7A6CB,#EE7AB0)}
+.hex-row:nth-child(2) .hex:nth-child(2),.hex-row:nth-child(3) .hex:nth-child(1){background:linear-gradient(160deg,#D9CCFA,#A57CF5)}
+
+/* Ujung segi enam dibuat tumpul */
+.hex{
+  clip-path:none;
+  --hex-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 115.47' preserveAspectRatio='none'%3E%3Cpath d='M39.61 6Q50 0 60.39 6L89.61 22.87Q100 28.87 100 40.87V74.6Q100 86.6 89.61 92.6L60.39 109.47Q50 115.47 39.61 109.47L10.39 92.6Q0 86.6 0 74.6V40.87Q0 28.87 10.39 22.87Z'/%3E%3C/svg%3E");
+  -webkit-mask:var(--hex-mask) center/100% 100% no-repeat;
+  mask:var(--hex-mask) center/100% 100% no-repeat;
+  -webkit-user-select:none;user-select:none;
+}
+
+/* Semua card sama ukuran (1200 x 1250), pas satu layar */
+#masonry.masonry,#masonry.masonry.packed{
+  box-sizing:border-box;
+  --cardh:calc((100vh - 120px - var(--gap)) / 2);
+  --cardh:calc((100dvh - 120px - var(--gap)) / 2);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:auto;
+  row-gap:var(--gap);
+  width:100%;
+  max-width:max(720px, calc(var(--cardh) * .96 * 4 + var(--gap) * 3 + 48px));
+  min-height:100vh;
+  min-height:100dvh;
+  margin:0 auto;
+  align-content:start;
+  padding:24px 24px 84px;
+}
+#masonry .pc{aspect-ratio:24/25 !important;grid-row-end:auto !important}
+@media (max-width:700px){
+  #masonry.masonry,#masonry.masonry.packed{
+    --cardh:calc((100vh - 100px - var(--gap) * 3) / 4);
+    --cardh:calc((100dvh - 100px - var(--gap) * 3) / 4);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:max(280px, calc(var(--cardh) * .96 * 2 + var(--gap) + 24px));
+    padding:12px 12px 72px;
+  }
+  #masonry .pc{border-radius:20px}
+}
