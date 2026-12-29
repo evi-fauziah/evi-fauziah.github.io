@@ -49,8 +49,8 @@ return [
         'name' => 'Evi Fauziah',
         'title' => 'Evi Fauziah — Portfolio',
         'intro' => [
-            'en' => 'Hi, I’m Evi, an Informatics Engineering graduate focusing on administration and data entry, with experience as an organization secretary.',
-            'id' => 'Hai, aku Evi. Lulusan Teknik Informatika yang berfokus di bidang administrasi dan data entry, dengan pengalaman sebagai sekretaris organisasi.',
+            'en' => 'Hi, I’m Evi, an Informatics Engineering graduate. My interest in administration, data entry, and data analysis grew from my experience managing and processing data during college.',
+            'id' => 'Hai, aku Evi, lulusan Teknik Informatika. Aku berminat di bidang administrasi, data entry, dan analisis data yang tumbuh dari pengalaman mengelola dan mengolah data semasa berkuliah.',
         ],
         'city' => 'Bandung',
         'country' => 'Indonesia',
@@ -67,13 +67,6 @@ return [
 
     // Marquee "Belajar Bersama" (logo = light mode, logo_dark = dark mode, url = link tujuan)
     'brands' => [
-        [
-            'name' => 'RSUD Bandung Kiwari',
-            'logo' => 'assets/about/rsud-bandung-kiwari.png',
-            'logo_dark' => 'assets/about/rsud-bandung-kiwari-white.png',
-            'abbr' => 'RS',
-            'url' => 'https://rsudbandungkiwari.or.id/',
-        ],
         [
             'name' => ['en' => 'Bangkit Academy Led by Google, GoTo, and Traveloka', 'id' => 'Bangkit Academy Led by Google, GoTo, dan Traveloka'],
             'logo' => 'assets/about/bangkit-academy.png',
@@ -292,24 +285,28 @@ return [
             'id' => 'Halo, saya <span class="i">Evi Fauziah</span>, lulusan baru <span class="k">Teknik Informatika</span> dari <span class="k">Universitas Teknologi Bandung</span>.',
         ],
         [
-            'en' => 'I’m interested in <span class="k">administration and data entry</span>: keeping documents and data neat, accurate, and easy to find.',
-            'id' => 'Saya tertarik pada bidang <span class="k">administrasi dan data entry</span>: menjaga dokumen dan data tetap rapi, akurat, dan mudah dicari.',
+            'en' => 'I’m interested in <span class="k">administration, data entry, and data analysis</span>, which are relevant to my experience during college.',
+            'id' => 'Saya tertarik pada bidang <span class="k">administrasi, data entry, dan analisis data</span> yang relevan dengan pengalaman saya semasa berkuliah.',
         ],
         [
             'en' => 'I graduated <span class="i">cum laude</span> with a <span class="k">3.87 GPA</span> and was honored as <span class="k">Best Graduate</span> of the <span class="k">Informatics Engineering program in the Faculty of Creative Industries</span>.',
-            'id' => 'Saya lulus dengan predikat <span class="i">cum laude</span> (<span class="k">IPK 3,87</span>) dan dinobatkan sebagai <span class="k">wisudawan terbaik</span> <span class="k">Program Studi Teknik Informatika, Fakultas Industri Kreatif</span>.',
+            'id' => 'Saya lulus dengan predikat <span class="i">cum laude</span> (<span class="k">IPK 3,87</span>) dan dinobatkan sebagai <span class="k">wisudawan terbaik Program Studi Teknik Informatika, Fakultas Industri Kreatif</span>.',
         ],
         [
-            'en' => 'Alongside my studies, I joined <span class="k">Bangkit Academy</span>, a program led by <span class="k">Google, GoTo, and Traveloka</span>, focusing on Machine Learning. I also interned at <span class="k">RSUD Bandung Kiwari</span> as a <span class="k">UI/UX designer</span>.',
-            'id' => 'Di sela perkuliahan, saya mengikuti <span class="k">Bangkit Academy</span>, program yang diinisiasi <span class="k">Google, GoTo, dan Traveloka</span>, dengan fokus Machine Learning. Saya juga magang di <span class="k">RSUD Bandung Kiwari</span> sebagai <span class="k">UI/UX designer</span>.',
+            'en' => 'During college, I joined <span class="k">Bangkit Academy</span>, a program led by <span class="k">Google, GoTo, and Traveloka</span>, focusing on Machine Learning. There I learned to <span class="k">prepare and process data</span> for model training and to evaluate the results.',
+            'id' => 'Di sela perkuliahan, saya mengikuti <span class="k">Bangkit Academy</span>, program yang diinisiasi <span class="k">Google, GoTo, dan Traveloka</span>, dengan fokus Machine Learning. Di sana saya belajar <span class="k">menyiapkan dan mengolah data</span> untuk melatih model serta mengevaluasi hasilnya.',
         ],
         [
             'en' => 'Outside of class, I was active in <span class="k">Keluarga Paduan Angklung (KEPANG)</span>, a campus arts organization, where I worked as <span class="k">secretary</span> and later as <span class="k">president</span>.',
             'id' => 'Di luar akademik, saya aktif di <span class="k">Keluarga Paduan Angklung (KEPANG)</span>, organisasi kesenian kampus, sebagai <span class="k">staf sekretaris</span> hingga menjabat sebagai <span class="k">ketua umum</span>.',
         ],
         [
-            'en' => 'Right now, I’m open to opportunities in <span class="k">administration and data entry</span>. <span class="h">Still Learning, Always</span>',
-            'id' => 'Saat ini saya terbuka untuk peluang di bidang <span class="k">administrasi dan data entry</span>. <span class="h">Masih belajar, selalu.</span>',
+            'en' => 'I’m used to working with <span class="k">Microsoft Excel and Google Workspace</span>, and I’m also familiar with <span class="k">SQL</span>.',
+            'id' => 'Saya terbiasa menggunakan <span class="k">Microsoft Excel dan Google Workspace</span>, serta familiar dengan <span class="k">SQL</span>.',
+        ],
+        [
+            'en' => 'Right now, I’m open to opportunities as an <span class="k">administrator, data entry, or data analyst</span>. <span class="h">Still Learning, Always</span>',
+            'id' => 'Saat ini saya terbuka untuk peluang di bidang <span class="k">administrasi, data entry, dan data analyst</span>. <span class="h">Masih belajar, selalu.</span>',
         ],
     ],
 
@@ -319,15 +316,6 @@ return [
         [
             'heading' => ['en' => 'Experience', 'id' => 'Pengalaman'],
             'entries' => [
-                [
-                    'time' => ['en' => 'Oct 2025', 'id' => 'Okt 2025'],
-                    'title' => 'UI/UX Designer Intern · RSUD Bandung Kiwari',
-                    'desc' => [
-                        'en' => 'Created a redesign concept for the hospital’s online registration page and service schedule, with light and dark modes and responsive layouts for desktop, iPad, and mobile.',
-                        'id' => 'Perancangan ide redesain halaman pendaftaran online dan jadwal layanan RSUD Bandung Kiwari dengan mode light & dark serta tata letak responsif untuk desktop, iPad, dan mobile.',
-                    ],
-                    'photos' => ['assets/about/rsud-1.jpg', 'assets/about/rsud-2.jpg'],
-                ],
                 [
                     'time' => ['en' => 'Sep – Dec 2024', 'id' => 'Sep – Des 2024'],
                     'title' => 'Machine Learning · Bangkit Academy 2024 (MSIB)',
@@ -383,9 +371,9 @@ return [
         [
             'heading' => ['en' => 'Certifications', 'id' => 'Sertifikasi'],
             'entries' => [
-                ['time' => '2026', 'title' => 'Android Development Associate',                         'desc' => 'Logical Operations', 'photos' => ['assets/about/sertifikat-android-1.png']],
-                ['time' => '2026', 'title' => 'Project Integration Methodology of Excellence (PRIME)', 'desc' => 'Logical Operations', 'photos' => ['assets/about/sertifikat-prime-1.png']],
-                ['time' => '2026', 'title' => 'TOEFL',                                                 'desc' => 'Yayasan Bianglala Prima Edukasi', 'photos' => ['assets/about/sertifikat-toefl-1.png']],
+                ['time' => '2026', 'title' => 'TOEFL',                                                 'desc' => ['en' => 'Yayasan Bianglala Prima Edukasi · Score 504', 'id' => 'Yayasan Bianglala Prima Edukasi · Skor 504'], 'photos' => ['assets/about/sertifikat-toefl-1.png']],
+                ['time' => 'Sep 2024', 'title' => 'Crash Course on Python', 'desc' => 'Coursera', 'photos' => ['assets/about/sertifikat-python-1.png']],
+                ['time' => 'Sep 2024', 'title' => 'Using Python to Interact with the Operating System', 'desc' => 'Coursera', 'photos' => ['assets/about/sertifikat-python-2.png']],
             ],
         ],
         [
