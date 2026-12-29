@@ -510,7 +510,7 @@ a.pc{text-decoration:none;color:inherit}
   clip-path:none;-webkit-mask:none;mask:none;container-type:inline-size;gap:10px;
 }
 #toolsBoard .hex:hover{transform:scale(.985)}
-#toolsBoard .hex img{width:36cqw;height:36cqw}
+#toolsBoard .hex img{width:52cqw;height:52cqw;object-fit:contain}
 #toolsBoard .hex b{font-size:clamp(12px,9cqw,20px)}
 @media (max-width:700px){
   #toolsBoard.tools-board{
