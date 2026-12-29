@@ -27,7 +27,6 @@
                     hidden></div>
             @else
                 @php
-                    $c['image'] = null; // sementara: card polos tanpa thumbnail
                     $isVideo = $c['image'] && preg_match('/\.(mp4|webm|ogg)$/i', $c['image']);
                     $hasMedia = (bool) $c['image'];
                     $bg =

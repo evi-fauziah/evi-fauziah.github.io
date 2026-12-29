@@ -197,7 +197,7 @@ function buildGal(){
     const ph=(r.dataset.photos||'').split(',').filter(Boolean);
     if(!ph.length)return;
     const g=document.createElement('div');g.className='gal';
-    ph.forEach(s=>{const f=document.createElement('figure');f.className='frame';const im=new Image();im.src=s;im.alt='Documentation photo';f.appendChild(im);g.appendChild(f)});
+    ph.forEach(s=>{const f=document.createElement('figure');f.className='frame';const im=new Image();im.loading='lazy';im.decoding='async';im.src=s;im.alt='Documentation photo';f.appendChild(im);g.appendChild(f)});
     g.addEventListener('click',e=>{
       const img = e.target && e.target.closest ? e.target.closest('img') : (e.target && e.target.tagName === 'IMG' ? e.target : null);
       if(img){
@@ -856,7 +856,11 @@ $('#pdProjNext')?.addEventListener('click', e => {
   if(activeProjectIdx !== null){ renderProjectPopup(activeProjectIdx + 1, true); commitState(true); }
 });
 
+let lastWidth = innerWidth;
 addEventListener('resize', () => {
+  // Di HP, address bar yang naik-turun memicu resize tanpa mengubah lebar layar.
+  if(innerWidth === lastWidth) return;
+  lastWidth = innerWidth;
   if($('#toolsStage') && !$('#toolsStage').hidden){
     renderToolsBoard();
   }
@@ -964,7 +968,8 @@ document.addEventListener('click',e=>{
 
     if(syncServer){
       const link=$(`#lang a[hreflang="${loc}"]`);
-      if(link)fetch(link.href,{headers:{'X-Requested-With':'XMLHttpRequest','Accept':'application/json'},credentials:'same-origin'}).catch(()=>{});
+      // Di GitHub Pages rute /lang tidak ada; pilihan bahasa sudah disimpan di localStorage.
+      if(link && /^(localhost|127\.0\.0\.1)$/.test(location.hostname))fetch(link.href,{headers:{'X-Requested-With':'XMLHttpRequest','Accept':'application/json'},credentials:'same-origin'}).catch(()=>{});
     }
   }
 
