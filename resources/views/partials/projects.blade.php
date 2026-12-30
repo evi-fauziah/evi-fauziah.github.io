@@ -31,7 +31,11 @@
                     $hasMedia = (bool) $c['image'];
                     $bg =
                         !$isVideo && $c['image']
-                            ? 'url(' . asset($c['image']) . ') center/cover'
+                            ? 'url(' .
+                                asset($c['image']) .
+                                '?v=' .
+                                filemtime(public_path($c['image'])) .
+                                ') center/cover'
                             : $gradients[$c['grad']] ?? 'linear-gradient(160deg,#FBD6E6,#F7A6CB)';
                     $dark = in_array($c['grad'], [0, 4]) && !$hasMedia;
                     $style =
