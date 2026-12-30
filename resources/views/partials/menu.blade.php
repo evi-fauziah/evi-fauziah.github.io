@@ -36,7 +36,9 @@
         <div class="sheet" id="vContact" hidden style="background:none;padding:0">
             <div class="grid" id="cgrid">
                 @foreach ($contacts as $idx => $c)
-                    <a class="tile" href="{{ $c['url'] ?? asset($profile['cv']) }}" target="_blank" rel="noopener">
+                    <a class="tile"
+                        href="{{ $c['url'] ?? asset($profile['cv']) . '?v=' . filemtime(public_path($profile['cv'])) }}"
+                        target="_blank" rel="noopener">
                         <div class="mono">{{ $c['mono'] }}</div><span
                             data-i18n="contacts.{{ $idx }}.label">{{ $c['label'] }}</span>
                     </a>

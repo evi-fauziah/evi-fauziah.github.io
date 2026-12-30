@@ -87,7 +87,7 @@ endobj
 endobj
 8 0 obj
 <<
-/Length 10297
+/Length 10496
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -510,17 +510,23 @@ Q
 q
 1 0 0 1 43 122.7898 cm
 q
+BT 1 0 0 1 0 2.9 Tm 12.3 TL 0 0 0 rg /F2+0 9.4 Tf 12.3 TL (Certifications \(2026\):) Tj /F3+0 9.4 Tf 12.3 TL ( Microsoft Excel for Data Analytics - AmanExcel) Tj T* ET
+Q
+Q
+q
+1 0 0 1 43 110.4898 cm
+q
 BT 1 0 0 1 0 2.9 Tm 12.3 TL 0 0 0 rg /F2+0 9.4 Tf 12.3 TL (Tools:) Tj /F3+0 9.4 Tf 12.3 TL ( Google Workspace, SQL, Microsoft Office, Python, Google Colab) Tj T* ET
 Q
 Q
 q
-1 0 0 1 43 98.1898 cm
+1 0 0 1 43 85.8898 cm
 q
 BT 1 0 0 1 0 15.2 Tm 12.3 TL 0 0 0 rg /F2+0 9.4 Tf 12.3 TL 3.1685 Tw (Achievements \(2026\):) Tj /F3+0 9.4 Tf 12.3 TL ( Wisudawan Terbaik S1 Teknik Informatika \(dinilai berdasarkan IPK, masa studi, keaktifan) Tj T* 0 Tw (organisasi, keaktifan akademik, etika, dan nilai tugas akhir\)) Tj T* ET
 Q
 Q
 q
-1 0 0 1 43 73.5898 cm
+1 0 0 1 43 61.2898 cm
 q
 BT 1 0 0 1 0 15.2 Tm 12.3 TL 0 0 0 rg /F2+0 9.4 Tf 12.3 TL 0 Tw (Achievements \(2026\):) Tj /F3+0 9.4 Tf 12.3 TL ( Lulusan Cum Laude S1 Teknik Informatika dengan IPK 3,87) Tj T* ET
 Q
@@ -1091,22 +1097,22 @@ xref
 0000000802 00000 n 
 0000001017 00000 n 
 0000001220 00000 n 
-0000011570 00000 n 
-0000011641 00000 n 
-0000011749 00000 n 
-0000012895 00000 n 
-0000013161 00000 n 
-0000030139 00000 n 
-0000030901 00000 n 
-0000031999 00000 n 
-0000032254 00000 n 
-0000049610 00000 n 
-0000050360 00000 n 
-0000051465 00000 n 
-0000051728 00000 n 
-0000067870 00000 n 
-0000068628 00000 n 
-0000091831 00000 n 
+0000011769 00000 n 
+0000011840 00000 n 
+0000011948 00000 n 
+0000013094 00000 n 
+0000013360 00000 n 
+0000030338 00000 n 
+0000031100 00000 n 
+0000032198 00000 n 
+0000032453 00000 n 
+0000049809 00000 n 
+0000050559 00000 n 
+0000051664 00000 n 
+0000051927 00000 n 
+0000068069 00000 n 
+0000068827 00000 n 
+0000092030 00000 n 
 trailer
 <<
 /Size 25
@@ -1115,5 +1121,5 @@ trailer
 /ID [ <89a37c178817756cb0452457da10690c> <89a37c178817756cb0452457da10690c> ]
 >>
 startxref
-92147
+92346
 %%EOF
